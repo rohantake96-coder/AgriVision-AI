@@ -1,23 +1,80 @@
-# AgriVision-AI
+# 🌱 AgriVision-AI
 
-AgriVision-AI is a farmer-focused web application with phone-number/password accounts, farmer profile management, weather information, and machine-learning crop prediction.
+### AI-Powered Farmer Assistant
 
-## Project structure
+AgriVision-AI is a farmer-focused web application designed to support farmers through technology. It provides farmer profile management, secure phone-number/password authentication, weather information and machine-learning-based crop prediction.
 
-- `backend/` — FastAPI, SQLAlchemy, PostgreSQL, JWT authentication, weather API, and crop model.
-- `frontend/` — React and Vite application.
-- `sofetware requirements specifications(SRS)/` — project SRS document.
+## 🚀 Key Features
 
-## Requirements
+- **User Authentication:** Register and log in using a phone number and password.
+- **Farmer Profile Management:** Create, view, update and delete farmer profiles.
+- **Weather Information:** Access weather information using the OpenWeather API.
+- **Crop Prediction:** Use a machine learning model for crop prediction.
+- **REST API:** Backend services built with FastAPI.
+- **Database Integration:** Store application data using PostgreSQL.
+
+## 🛠️ Technology Stack
+
+| Component | Technology |
+|---|---|
+| Frontend | React, Vite |
+| Backend | Python, FastAPI |
+| Database | PostgreSQL |
+| ORM | SQLAlchemy |
+| Authentication | JWT |
+| Machine Learning | Scikit-learn |
+| Weather API | OpenWeather API |
+
+## 📁 Project Structure
+
+```text
+AgriVision-AI/
+│
+├── backend/
+│   ├── app/
+│   │   ├── core/
+│   │   ├── database/
+│   │   ├── models/
+│   │   ├── routers/
+│   │   ├── schemas/
+│   │   ├── services/
+│   │   └── ml/
+│   ├── migrations/
+│   ├── requirements.txt
+│   └── requirements-dev.txt
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   ├── package.json
+│   └── vite.config.js
+│
+├── sofetware requirements specifications(SRS)/
+│   └── SRS.docx
+│
+├── .gitignore
+├── LICENSE
+└── README.md
+```
+
+## 💻 Requirements
 
 - Python 3.12
-- Node.js 22 or a compatible current LTS release
+- Node.js 22 or compatible LTS release
 - PostgreSQL
-- An OpenWeather API key for the weather feature
+- OpenWeather API key (for weather functionality)
+- Git
 
-## Run locally (Windows PowerShell)
+## ⚙️ Installation and Setup
 
-### 1. Backend
+### 1. Clone the repository
+
+```powershell
+git clone https://github.com/rohantake96-coder/AgriVision-AI.git
+cd AgriVision-AI
+```
+
+### 2. Backend Setup
 
 ```powershell
 cd backend
@@ -27,22 +84,34 @@ python -m pip install -r requirements.txt
 Copy-Item .env.example .env
 ```
 
-Edit `backend/.env` and set `DATABASE_URL`, `SECRET_KEY`, and `OPENWEATHER_API_KEY`. Generate a unique secret with `py -3.12 -c "import secrets; print(secrets.token_urlsafe(32))"` and replace `CHANGE_ME`; the backend rejects secrets shorter than 32 characters.
+Configure `backend/.env` with your PostgreSQL connection URL, a unique secret key and your OpenWeather API key.
 
-Start the API:
+Generate a secure secret key:
+
+```powershell
+py -3.12 -c "import secrets; print(secrets.token_urlsafe(32))"
+```
+
+Replace `CHANGE_ME` in your `.env` file with the generated value.
+
+Start the backend:
 
 ```powershell
 python -m uvicorn app.main:app --reload
 ```
 
-API root: `http://127.0.0.1:8000/`  
-Swagger documentation: `http://127.0.0.1:8000/docs`
+Backend URLs:
 
-The backend creates missing SQLAlchemy tables at startup. New phone/password registrations also receive a farmer profile with “Not provided” placeholders for village, district, state, and crop; users can update these details in the Farmer Profile section. This startup step does not alter existing tables; schema changes still require reviewed migrations.
+- API: http://127.0.0.1:8000/
+- Swagger API Documentation: http://127.0.0.1:8000/docs
 
-### 2. Frontend
+**Database note:** The application creates missing SQLAlchemy tables at startup. It does not automatically migrate existing database schemas. Schema changes require reviewed migrations.
 
-Open a second PowerShell window:
+New registrations also receive a farmer profile with placeholder details that can be updated through the Farmer Profile section.
+
+### 3. Frontend Setup
+
+Open a second PowerShell terminal:
 
 ```powershell
 cd frontend
@@ -51,19 +120,24 @@ Copy-Item .env.example .env
 npm run dev
 ```
 
-Open the local URL printed by Vite (normally `http://localhost:5173`).
+Open the local URL displayed by Vite, normally:
 
+http://localhost:5173
 
-## Tests
+## 🧪 Testing
 
-Run backend tests from `backend/` after installing the development requirements:
+### Backend Tests
+
+From the `backend/` directory:
 
 ```powershell
 python -m pip install -r requirements-dev.txt
 python -m pytest app/ -v
 ```
 
-Run the frontend production build from `frontend/`:
+### Frontend Build and Lint
+
+From the `frontend/` directory:
 
 ```powershell
 npm ci
@@ -71,37 +145,73 @@ npm run build
 npm run lint
 ```
 
-## Environment variables
+## 🔐 Environment Variables
 
-### Backend
+### Backend Configuration
 
-| Variable | Required | Purpose |
-|---|---|---|
-| `DATABASE_URL` | Yes | PostgreSQL connection URL |
-| `SECRET_KEY` | Yes | Signs application JWTs; use a unique random secret of at least 32 characters |
-| `ALGORITHM` | Yes | JWT algorithm; currently restricted to `HS256` |
-| `CORS_ORIGINS` | Yes for deployment | Comma-separated exact frontend origins |
-| `OPENWEATHER_API_KEY` | Weather feature | OpenWeather API key |
+| Variable | Purpose |
+|---|---|
+| `DATABASE_URL` | PostgreSQL connection URL |
+| `SECRET_KEY` | Secret used for JWT signing; minimum 32 characters |
+| `ALGORITHM` | JWT signing algorithm (`HS256`) |
+| `CORS_ORIGINS` | Comma-separated list of allowed frontend origins |
+| `OPENWEATHER_API_KEY` | API key for weather information |
 
-### Frontend
+### Frontend Configuration
 
-| Variable | Required | Purpose |
-|---|---|---|
-| `VITE_API_URL` | Production | Public base URL of the deployed backend, without a trailing slash |
+| Variable | Purpose |
+|---|---|
+| `VITE_API_URL` | Base URL of the deployed backend API |
 
-## Deployment outline
+Keep all actual credentials in local environment files or hosting-provider environment settings. Never commit them to GitHub.
 
-1. Create a managed PostgreSQL database and keep its connection URL private.
-2. Deploy the `backend/` directory as a Python web service. Install with `pip install -r requirements.txt` and start with `uvicorn app.main:app --host 0.0.0.0 --port $PORT`.
-3. Set the backend environment variables in the hosting provider dashboard. Set `CORS_ORIGINS` to the exact deployed frontend origin.
-4. Deploy the `frontend/` directory as a Vite static site. Set `VITE_API_URL` to the deployed backend URL before building; use `npm ci` and `npm run build`, and publish `dist/`.
-5. Test registration, login, profile access, weather, crop prediction, refresh, and logout on the public site.
+## ☁️ Deployment Overview
 
-Do not commit `.env` files, real API keys, database backups, or production credentials. Do not use the development secret in production.
+The application can be deployed using separate frontend and backend hosting services.
 
-## Important limitations to verify before public use
+1. Create a managed PostgreSQL database.
+2. Deploy the FastAPI backend as a Python web service.
+3. Configure the backend environment variables.
+4. Set `CORS_ORIGINS` to the exact deployed frontend origin.
+5. Deploy the React frontend as a static website.
+6. Set `VITE_API_URL` to the deployed backend URL before building.
+7. Test registration, login, farmer profiles, weather information and crop prediction on the deployed application.
 
-- The crop model was serialized with scikit-learn 1.9.0; the backend requirements pin that version to reduce model compatibility risk.
-- Weather results depend on a valid OpenWeather API key and its plan/quotas.
-- The project currently creates missing database tables at application startup. It does not automatically migrate an existing schema.
-- This project has not been security-audited or load-tested. Complete the deployment checklist and test with a non-sensitive test account before inviting users.
+Backend start command:
+
+```bash
+uvicorn app.main:app --host 0.0.0.0 --port $PORT
+```
+
+Frontend build command:
+
+```bash
+npm ci
+npm run build
+```
+
+Publish the generated `dist/` directory.
+
+## ⚠️ Important Limitations
+
+- The crop prediction model was serialized using Scikit-learn 1.9.0. The backend requirements pin this version to reduce compatibility issues.
+- Weather functionality depends on a valid OpenWeather API key and its usage limits.
+- Database table creation at startup does not replace database migrations.
+- The application has not undergone a professional security audit or load testing.
+- Deployment configuration and live application behavior must be verified before inviting real users.
+
+## 📄 Project Documentation
+
+The Software Requirements Specification (SRS) document is available in:
+
+`sofetware requirements specifications(SRS)/SRS.docx`
+
+## 🔒 License
+
+Copyright © 2026 Rohan Sandip Take.
+
+All Rights Reserved. See the [LICENSE](LICENSE) file for details.
+
+---
+
+**AgriVision-AI — Bringing Artificial Intelligence closer to farmers.** 🌱
