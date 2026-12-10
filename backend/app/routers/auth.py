@@ -61,11 +61,9 @@ def login(
     user = db.query(User).filter(User.phone == form_data.username).first()
 
     if not user:
-        raise HTTPException(status_code=404, detail="User not found")
-
+        raise HTTPException(status_code=401, detail="Invalid phone number or password")
     if not verify_password(form_data.password, user.password):
-        raise HTTPException(status_code=401, detail="Invalid password")
-
+        raise HTTPException(status_code=401, detail="Invalid phone number or password")
     farmer = db.query(Farmer).filter(
         Farmer.phone == user.phone
     ).first()

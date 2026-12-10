@@ -17,7 +17,7 @@ def register_farmer(
     try:
         new_farmer = Farmer(
             name=farmer.name,
-            phone=farmer.phone,
+            phone=current_user["phone"],
             village=farmer.village,
             district=farmer.district,
             state=farmer.state,
@@ -35,8 +35,10 @@ def register_farmer(
 
     except Exception as e:
         db.rollback()
-        raise HTTPException(status_code=500, detail=str(e))
-
+        raise HTTPException(
+           status_code=500,
+           detail="Unable to register farmer. Please try again."
+        )
 # 👇 Add it here
 @router.get("/{farmer_id}")
 def get_farmer(
@@ -72,7 +74,6 @@ def update_farmer(
         raise HTTPException(status_code=404, detail="Farmer not found")
 
     db_farmer.name = farmer.name
-    db_farmer.phone = farmer.phone
     db_farmer.village = farmer.village
     db_farmer.district = farmer.district
     db_farmer.state = farmer.state

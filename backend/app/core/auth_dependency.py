@@ -1,6 +1,6 @@
 from fastapi import Depends, HTTPException
 from fastapi.security import OAuth2PasswordBearer
-from jose import jwt, JWTError
+import jwt
 
 from app.core.jwt_handler import SECRET_KEY, ALGORITHM
 
@@ -33,5 +33,5 @@ def get_current_user(token: str = Depends(oauth2_scheme)):
             "role": role
         }
 
-    except JWTError:
+    except jwt.InvalidTokenError:
         raise credentials_exception
