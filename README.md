@@ -45,12 +45,12 @@ An AI-powered web application designed to support farmers with weather informati
 
 ## Dataset and Model Training
 
-- Agricultural dataset sourced from Kaggle.
-- Dataset used for training the machine learning model.
-- The trained model is integrated into the backend for crop prediction.
-- Prediction results are displayed through the frontend application.
+- Used an agricultural dataset sourced from Kaggle.
+- Prepared the dataset for machine learning model training.
+- Trained a machine learning model using the available dataset.
+- Integrated the trained model into the backend to generate crop recommendations.
 
-*Note: Add the exact Kaggle dataset name and link here to make the dataset source reproducible.*
+**Dataset Source:** Kaggle (https://www.kaggle.com/)
 
 ## Project Architecture
 
