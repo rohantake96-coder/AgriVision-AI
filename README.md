@@ -212,6 +212,10 @@ Diploma in Artificial Intelligence and Machine Learning
 
 GitHub: https://github.com/rohantake96-coder
 
+## 📜 License
+
+This project is licensed under the **MIT License**. See the [LICENSE](https://github.com/rohantake96-coder/AgriVision-AI/blob/main/LICENSE) file for details.
+
 ---
 
 ⭐ If you find this project interesting, consider giving the repository a star!
