@@ -1,217 +1,217 @@
-# 🌱 AgriVision-AI
+# 🌱 AgriVision-AI – AI-Powered Farmer Assistant
 
-### AI-Powered Farmer Assistant
+An AI-powered web application designed to support farmers with weather information, machine-learning-based crop recommendations, and farmer profile management.
 
-AgriVision-AI is a farmer-focused web application designed to support farmers through technology. It provides farmer profile management, secure phone-number/password authentication, weather information and machine-learning-based crop prediction.
+**Live Demo:** https://agri-vision-ai-ttn9-two.vercel.app/
 
-## 🚀 Key Features
+**GitHub Repository:** https://github.com/rohantake96-coder/AgriVision-AI
 
-- **User Authentication:** Register and log in using a phone number and password.
-- **Farmer Profile Management:** Create, view, update and delete farmer profiles.
-- **Weather Information:** Access weather information using the OpenWeather API.
-- **Crop Prediction:** Use a machine learning model for crop prediction.
-- **REST API:** Backend services built with FastAPI.
-- **Database Integration:** Store application data using PostgreSQL.
+**Backend API Documentation:** https://agrivision-ai-zzkf.onrender.com/docs
 
-## 🛠️ Technology Stack
+## How It Works
 
-| Component | Technology |
+1. **User Registration:** Farmers create an account using their details.
+2. **Authentication:** Secure login using JWT-based authentication.
+3. **Weather Information:** Retrieves weather information through the OpenWeather API.
+4. **AI Crop Prediction:** Uses a machine learning model trained on an agricultural dataset obtained from Kaggle to generate crop recommendations.
+5. **Farmer Profile:** Allows authenticated farmers to view their profile information.
+6. **Dashboard:** Provides access to the application's main features through a user-friendly interface.
+
+## Key Features
+
+- User registration and login.
+- JWT-based authentication.
+- Weather information integration.
+- Machine-learning-based crop prediction.
+- Farmer profile management.
+- Responsive user interface.
+- REST API documentation using Swagger UI.
+
+## Technology Stack
+
+| Category | Technology |
 |---|---|
-| Frontend | React, Vite |
+| Frontend | React.js, Vite |
 | Backend | Python, FastAPI |
-| Database | PostgreSQL |
+| Database | PostgreSQL (Neon) |
 | ORM | SQLAlchemy |
 | Authentication | JWT |
-| Machine Learning | Scikit-learn |
+| Machine Learning | Python |
+| Dataset Source | Kaggle |
 | Weather API | OpenWeather API |
+| Backend Deployment | Render |
+| Frontend Deployment | Vercel |
+| Database Hosting | Neon |
 
-## 📁 Project Structure
+## Dataset and Model Training
+
+- Agricultural dataset sourced from Kaggle.
+- Dataset used for training the machine learning model.
+- The trained model is integrated into the backend for crop prediction.
+- Prediction results are displayed through the frontend application.
+
+*Note: Add the exact Kaggle dataset name and link here to make the dataset source reproducible.*
+
+## Project Architecture
+
+```text
+                 User
+                  |
+                  v
+          React + Vite Frontend
+               (Vercel)
+                  |
+                  v
+             FastAPI Backend
+               (Render)
+                  |
+          +-------+-------+
+          |               |
+          v               v
+    PostgreSQL DB     ML Model
+       (Neon)       Crop Prediction
+          |
+          v
+     Farmer Data
+
+     OpenWeather API
+          |
+          v
+     Weather Information
+```
+
+## Project Structure
 
 ```text
 AgriVision-AI/
 │
 ├── backend/
 │   ├── app/
-│   │   ├── core/
-│   │   ├── database/
-│   │   ├── models/
 │   │   ├── routers/
-│   │   ├── schemas/
-│   │   ├── services/
-│   │   └── ml/
-│   ├── migrations/
+│   │   ├── models/
+│   │   └── ...
 │   ├── requirements.txt
-│   └── requirements-dev.txt
+│   └── ...
 │
 ├── frontend/
-│   ├── public/
 │   ├── src/
 │   ├── package.json
-│   └── vite.config.js
+│   └── ...
 │
-├── sofetware requirements specifications(SRS)/
-│   └── SRS.docx
-│
-├── .gitignore
-├── LICENSE
 └── README.md
 ```
 
-## 💻 Requirements
+## Deployment
 
-- Python 3.12
-- Node.js 22 or compatible LTS release
-- PostgreSQL
-- OpenWeather API key (for weather functionality)
-- Git
+The application is deployed using separate hosting platforms:
 
-## ⚙️ Installation and Setup
+| Component | Platform |
+|---|---|
+| Frontend | Vercel |
+| Backend | Render |
+| PostgreSQL Database | Neon |
+| Source Code | GitHub |
+
+- **Vercel:** Hosts the React frontend.
+- **Render:** Hosts the FastAPI backend.
+- **Neon:** Provides the cloud-hosted PostgreSQL database.
+- **GitHub:** Stores and manages the project source code.
+
+## Run Locally
 
 ### 1. Clone the repository
 
-```powershell
+```bash
 git clone https://github.com/rohantake96-coder/AgriVision-AI.git
 cd AgriVision-AI
 ```
 
-### 2. Backend Setup
+### 2. Backend setup
 
-```powershell
+```bash
 cd backend
 py -3.12 -m venv venv
-.\venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-Copy-Item .env.example .env
+venv\Scripts\activate
+pip install -r requirements.txt
 ```
 
-Configure `backend/.env` with your PostgreSQL connection URL, a unique secret key and your OpenWeather API key.
+Create a `.env` file inside the backend directory:
 
-Generate a secure secret key:
-
-```powershell
-py -3.12 -c "import secrets; print(secrets.token_urlsafe(32))"
+```env
+DATABASE_URL=your_postgresql_database_url
+SECRET_KEY=your_secret_key
+ALGORITHM=HS256
+OPENWEATHER_API_KEY=your_openweather_api_key
 ```
-
-Replace `CHANGE_ME` in your `.env` file with the generated value.
 
 Start the backend:
 
-```powershell
-python -m uvicorn app.main:app --reload
+```bash
+py -3.12 -m uvicorn app.main:app --reload
 ```
 
-Backend URLs:
+Backend: `http://127.0.0.1:8000`
 
-- API: http://127.0.0.1:8000/
-- Swagger API Documentation: http://127.0.0.1:8000/docs
+API Documentation: `http://127.0.0.1:8000/docs`
 
-**Database note:** The application creates missing SQLAlchemy tables at startup. It does not automatically migrate existing database schemas. Schema changes require reviewed migrations.
+### 3. Frontend setup
 
-New registrations also receive a farmer profile with placeholder details that can be updated through the Farmer Profile section.
+Open another terminal:
 
-### 3. Frontend Setup
-
-Open a second PowerShell terminal:
-
-```powershell
+```bash
 cd frontend
-npm ci
-Copy-Item .env.example .env
+npm install
+```
+
+Create a `.env` file inside the frontend directory:
+
+```env
+VITE_API_URL=http://127.0.0.1:8000
+```
+
+Start the frontend:
+
+```bash
 npm run dev
 ```
 
-Open the local URL displayed by Vite, normally:
+Open the local URL provided by Vite.
 
-http://localhost:5173
+## Security Notes
 
-## 🧪 Testing
+- Never upload `.env` files or API keys to GitHub.
+- Keep database credentials private.
+- Use strong secret keys for JWT authentication.
+- Use HTTPS for deployed application access.
 
-### Backend Tests
+## Limitations
 
-From the `backend/` directory:
+- Crop recommendations depend on the training dataset and machine learning model.
+- Weather information depends on the availability of the external API.
+- Predictions are decision-support information, not guaranteed agricultural outcomes.
+- Internet connectivity is required for the deployed application.
 
-```powershell
-python -m pip install -r requirements-dev.txt
-python -m pytest app/ -v
-```
+## Future Scope
 
-### Frontend Build and Lint
+- Add multilingual support for regional farmers.
+- Improve crop recommendations using larger agricultural datasets.
+- Include soil and crop health analysis.
+- Introduce additional AI-powered agricultural assistance features.
 
-From the `frontend/` directory:
+## Project Status
 
-```powershell
-npm ci
-npm run build
-npm run lint
-```
+**Deployed – Basic functional testing completed.**
 
-## 🔐 Environment Variables
+Registration, login, dashboard, weather, crop prediction, farmer profile, and logout have been tested.
 
-### Backend Configuration
+## Developer
 
-| Variable | Purpose |
-|---|---|
-| `DATABASE_URL` | PostgreSQL connection URL |
-| `SECRET_KEY` | Secret used for JWT signing; minimum 32 characters |
-| `ALGORITHM` | JWT signing algorithm (`HS256`) |
-| `CORS_ORIGINS` | Comma-separated list of allowed frontend origins |
-| `OPENWEATHER_API_KEY` | API key for weather information |
+**Rohan Sandip Take**
 
-### Frontend Configuration
+Diploma in Artificial Intelligence and Machine Learning
 
-| Variable | Purpose |
-|---|---|
-| `VITE_API_URL` | Base URL of the deployed backend API |
-
-Keep all actual credentials in local environment files or hosting-provider environment settings. Never commit them to GitHub.
-
-## ☁️ Deployment Overview
-
-The application can be deployed using separate frontend and backend hosting services.
-
-1. Create a managed PostgreSQL database.
-2. Deploy the FastAPI backend as a Python web service.
-3. Configure the backend environment variables.
-4. Set `CORS_ORIGINS` to the exact deployed frontend origin.
-5. Deploy the React frontend as a static website.
-6. Set `VITE_API_URL` to the deployed backend URL before building.
-7. Test registration, login, farmer profiles, weather information and crop prediction on the deployed application.
-
-Backend start command:
-
-```bash
-uvicorn app.main:app --host 0.0.0.0 --port $PORT
-```
-
-Frontend build command:
-
-```bash
-npm ci
-npm run build
-```
-
-Publish the generated `dist/` directory.
-
-## ⚠️ Important Limitations
-
-- The crop prediction model was serialized using Scikit-learn 1.9.0. The backend requirements pin this version to reduce compatibility issues.
-- Weather functionality depends on a valid OpenWeather API key and its usage limits.
-- Database table creation at startup does not replace database migrations.
-- The application has not undergone a professional security audit or load testing.
-- Deployment configuration and live application behavior must be verified before inviting real users.
-
-## 📄 Project Documentation
-
-The Software Requirements Specification (SRS) document is available in:
-
-`sofetware requirements specifications(SRS)/SRS.docx`
-
-## 🔒 License
-
-Copyright © 2026 Rohan Sandip Take.
-
-All Rights Reserved. See the [LICENSE](LICENSE) file for details.
+GitHub: https://github.com/rohantake96-coder
 
 ---
 
-**AgriVision-AI — Bringing Artificial Intelligence closer to farmers.** 🌱
+⭐ If you find this project interesting, consider giving the repository a star!
